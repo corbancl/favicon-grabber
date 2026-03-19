@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>生成图标</title>
+</head>
+<body>
+  <canvas id="canvas" width="128" height="128" style="display:none"></canvas>
+  <script>
+    const sizes = [16, 32, 48, 128];
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    
+    sizes.forEach(size => {
+      canvas.width = size;
+      canvas.height = size;
+      
+      // 渐变背景
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#f97316');
+      gradient.addColorStop(1, '#fb923c');
+      
+      // 圆角矩形
+      const radius = size * 0.25;
+      ctx.beginPath();
+      ctx.roundRect(0, 0, size, size, radius);
+      ctx.fillStyle = gradient;
+      ctx.fill();
+      
+      // 白色圆形
+      ctx.beginPath();
+      ctx.arc(size * 0.5, size * 0.5, size * 0.3, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      
+      // 中心圆点
+      ctx.beginPath();
+      ctx.arc(size * 0.5, size * 0.5, size * 0.12, 0, Math.PI * 2);
+      ctx.fillStyle = gradient;
+      ctx.fill();
+      
+      // 输出
+      const dataUrl = canvas.toDataURL('image/png');
+      console.log(`${size}: ${dataUrl}`);
+      document.write(`<h3>${size}px</h3><img src="${dataUrl}" /><br>`);
+    });
+  </script>
+</body>
+</html>
